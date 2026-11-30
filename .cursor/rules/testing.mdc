@@ -1,0 +1,24 @@
+---
+description: Require Playwright + unit tests for JoinHaam UI and logic changes
+alwaysApply: true
+---
+
+# Testing required
+
+Every meaningful code/UI change must include or update tests.
+
+## What to add
+- **Playwright e2e** in `e2e/` for user flows (home feed, tabs, bill detail, mobile).
+- **Vitest unit/component** tests next to code (`*.test.ts` / `*.test.tsx`) for mappers, formatters, and interactive components.
+- Cover **mobile** via the `mobile-chrome` Playwright project (or device project) when changing layout/nav.
+
+## Commands
+- `npm run test` — Vitest unit/component
+- `npm run test:e2e` — all Playwright projects
+- `npm run test:all` — unit + e2e
+
+## Rules
+- Don’t merge/finish UI work with zero tests for new behavior.
+- Prefer assertions on roles/labels users see, not implementation details.
+- Keep tests stable against live API timing (generous timeouts for feed/detail loads).
+- If a bug is fixed, add a regression test when practical.

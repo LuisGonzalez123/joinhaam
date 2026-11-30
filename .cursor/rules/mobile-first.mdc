@@ -1,0 +1,20 @@
+---
+description: Every JoinHaam UI change must work on phone-sized screens
+alwaysApply: true
+---
+
+# Mobile-first (required)
+
+Every feature, layout, and UI change must work on **phone screens** (~390×844), not only desktop.
+
+## Before finishing any UI work
+1. Design/implement for **mobile first**, then scale up.
+2. Check breakpoints already in `globals.css` (`1100px`, `860px`) — don’t break them.
+3. No horizontal overflow; tap targets ≥24×24px (prefer ~44px for primary actions).
+4. Primary content (feed / bill detail) must stay usable with chrome present.
+5. Prefer sticky tabs / feed-first patterns over stacking floating bars that hide content.
+6. Don’t ship dead `#` nav or desktop-only panels as the only path to a feature.
+7. When possible, verify on phone via `http://192.168.1.211:3000` (same Wi‑Fi) or Chrome DevTools device mode (Cmd+Shift+M).
+
+## LAN testing
+Keep `allowedDevOrigins` in `next.config.ts` updated if the Mac LAN IP changes.

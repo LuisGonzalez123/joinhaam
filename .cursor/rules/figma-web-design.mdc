@@ -1,0 +1,52 @@
+---
+description: Full Figma Design basics sidebar + JoinHaam UI checklist
+globs: src/**/*.{tsx,css}
+alwaysApply: true
+---
+
+# Figma Design basics (full sidebar reference)
+
+Source hub: https://www.figma.com/resource-library/what-is-web-design/
+Parent: Design basics → nested sections below. Prefer these principles on every JoinHaam UI change.
+
+## On-page TOC (What is web design)
+What is web design → 3 benefits → Design vs development → 5 fundamentals (Content, Layout, Navigation, Visual style, Function) → Best practices → Jumpstart with Figma
+
+## Sidebar sections (memorized)
+
+### UI/UX Design principles (priority for product UI)
+Motion design · UI design best practices (7: hierarchy, progressive disclosure, consistency, contrast, accessibility, proximity, alignment) · Design tokens / token architecture · Design systems · User-centered questions · Button states · UX/UI/graphic/product design · Interaction design · Gestalt · Visual hierarchy · Accessible & inclusive design · Simplicity · Consistency · Reducing complexity · Fitts’ law · Human-centered design · UX research/validation
+
+### Prototype & Wireframe
+User flow · Wireframing · Prototyping (lo/hi/rapid) · MVP · UX validation · How to create an app
+
+### Web design (priority for joinhaam.com)
+What is web design · Responsive · Mobile website · Mobile-first · Website structure · Layout ideas · Grid layout · Color schemes · CTAs · Hamburger menus · Landing pages · Website redesign · Static vs dynamic · Trends/stats (context only)
+
+### Typography
+Fundamentals · Font pairings · Best fonts for websites · Kerning · Sans/serif/modern/professional (use JoinHaam Nunito/display; don’t invent new stacks)
+
+**JoinHaam type scale (Figma body 16px baseline; 12px readable floor):**
+`--text-xs` 12px · `--text-sm` 14px · `--text-md` 16px · `--text-lg` 20px · `--text-xl` 28px
+
+**JoinHaam layout scale (exact Reddit @ 1440) — DO NOT CHANGE without explicit ask:**
+`--layout-sidebar` **315px** · `--layout-main-max` **732px** · `--layout-rail` **316px** · gutter **24px**
+Always keep center content at Reddit **732px** on every page (home, profile, bill detail, launcher, FYP). Never widen/narrow main when doing other UI work.
+
+### Color theory
+Palettes · Combinations · Contrast/symbolism · Monochromatic (map to pink `#FB5FB3` + teal `#5AB8A6` + neutrals; 60-30-10)
+
+### Brand & Storytelling (relevant bits)
+Style guide · Storytelling in design · Logo types (wordmark first)
+
+### Print design
+Skip for web product work unless marketing collateral.
+
+## Apply to JoinHaam (non-negotiable)
+- **Mobile is required on every change** — see also `mobile-first.mdc`
+- Mobile-first, then scale up; touch targets ≥24px; no dead `#` nav
+- Hierarchy: bill title > sponsor > tracker > body; progressive disclosure on long detail
+- Consistency via CSS variables / shared components; familiar patterns (logo→home, search in header)
+- Feedback: hover/active, skeletons, clear errors
+- Accessibility: contrast, focus states, semantic headings, alt text
+- Keep brand tokens; no purple/cream-serif/broadsheet AI defaults
