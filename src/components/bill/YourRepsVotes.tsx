@@ -80,8 +80,7 @@ export function YourRepsVotes({ billId, reps }: YourRepsVotesProps) {
         try {
           const profile = await heyhaamAuthFetch<ApiUserProfile>("users/me/");
           districtSet = Boolean(
-            profile.state?.trim() &&
-              (profile.district != null || profile.district === 0),
+            profile.state?.trim() && profile.district != null,
           );
         } catch {
           districtSet = false;
