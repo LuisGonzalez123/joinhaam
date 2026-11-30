@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { AppPageShell } from "@/components/home/AppPageShell";
 import {
   RegisterToVoteError,
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/register-to-vote" },
 };
 
-export default async function RegisterToVotePage() {
+async function RegisterToVoteBody() {
   try {
     const states = await loadRegisterToVoteStates();
     return (
@@ -28,4 +29,18 @@ export default async function RegisterToVotePage() {
       </AppPageShell>
     );
   }
+}
+
+export default function RegisterToVotePage() {
+  return (
+    <Suspense
+      fallback={
+        <AppPageShell>
+          <p>loading</p>
+        </AppPageShell>
+      }
+    >
+      <RegisterToVoteBody />
+    </Suspense>
+  );
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import {
   FederalBudgetError,
   FederalBudgetView,
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/budget" },
 };
 
-export default async function BudgetPage() {
+async function BudgetBody() {
   try {
     const budget = await loadFederalBudget();
     return (
@@ -28,4 +29,18 @@ export default async function BudgetPage() {
       </AppPageShell>
     );
   }
+}
+
+export default function BudgetPage() {
+  return (
+    <Suspense
+      fallback={
+        <AppPageShell>
+          <p>loading</p>
+        </AppPageShell>
+      }
+    >
+      <BudgetBody />
+    </Suspense>
+  );
 }

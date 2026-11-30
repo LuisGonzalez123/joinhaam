@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { ForYouView } from "@/components/fyp/ForYouView";
 import { AppPageShell } from "@/components/home/AppPageShell";
 import { siteConfig } from "@/lib/site";
@@ -13,7 +14,9 @@ export const metadata: Metadata = {
 export default function ForYouPage() {
   return (
     <AppPageShell>
-      <ForYouView />
+      <Suspense fallback={<p>loading</p>}>
+        <ForYouView />
+      </Suspense>
     </AppPageShell>
   );
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { AppPageShell } from "@/components/home/AppPageShell";
 import { TargetCommentsThread } from "@/components/comments/TargetCommentsThread";
 import { siteConfig } from "@/lib/site";
@@ -20,7 +21,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function ScotusCaseCommentsPage({
+async function ScotusCaseCommentsBody({
   params,
   searchParams,
 }: PageProps) {
@@ -35,5 +36,19 @@ export default async function ScotusCaseCommentsPage({
         initialDay={day}
       />
     </AppPageShell>
+  );
+}
+
+export default function ScotusCaseCommentsPage(props: PageProps) {
+  return (
+    <Suspense
+      fallback={
+        <AppPageShell>
+          <p>loading</p>
+        </AppPageShell>
+      }
+    >
+      <ScotusCaseCommentsBody {...props} />
+    </Suspense>
   );
 }

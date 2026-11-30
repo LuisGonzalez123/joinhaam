@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { AppPageShell } from "@/components/home/AppPageShell";
 import { TargetCommentsThread } from "@/components/comments/TargetCommentsThread";
 import { siteConfig } from "@/lib/site";
@@ -20,10 +21,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function JusticeCommentsPage({
-  params,
-  searchParams,
-}: PageProps) {
+async function JusticeCommentsBody({ params, searchParams }: PageProps) {
   const { justiceId } = await params;
   const { day } = await searchParams;
   const title = justiceId.replace(/_/g, " ");
@@ -35,5 +33,19 @@ export default async function JusticeCommentsPage({
         initialDay={day}
       />
     </AppPageShell>
+  );
+}
+
+export default function JusticeCommentsPage(props: PageProps) {
+  return (
+    <Suspense
+      fallback={
+        <AppPageShell>
+          <p>loading</p>
+        </AppPageShell>
+      }
+    >
+      <JusticeCommentsBody {...props} />
+    </Suspense>
   );
 }

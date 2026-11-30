@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { AppPageShell } from "@/components/home/AppPageShell";
 import {
   pickString,
@@ -24,7 +25,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function ClemencyPage({ params }: PageProps) {
+async function ClemencyBody({ params }: PageProps) {
   const { grantId } = await params;
   try {
     const raw = await getClemencyGrant(grantId);
@@ -51,4 +52,18 @@ export default async function ClemencyPage({ params }: PageProps) {
       </AppPageShell>
     );
   }
+}
+
+export default function ClemencyPage({ params }: PageProps) {
+  return (
+    <Suspense
+      fallback={
+        <AppPageShell>
+          <p>loading</p>
+        </AppPageShell>
+      }
+    >
+      <ClemencyBody params={params} />
+    </Suspense>
+  );
 }

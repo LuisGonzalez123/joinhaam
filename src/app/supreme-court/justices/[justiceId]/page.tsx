@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { AppPageShell } from "@/components/home/AppPageShell";
 import {
   pickString,
@@ -24,7 +25,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function JusticePage({ params }: PageProps) {
+async function JusticeBody({ params }: PageProps) {
   const { justiceId } = await params;
   try {
     const raw = await getSupremeCourtJustice(justiceId);
@@ -50,4 +51,18 @@ export default async function JusticePage({ params }: PageProps) {
       </AppPageShell>
     );
   }
+}
+
+export default function JusticePage({ params }: PageProps) {
+  return (
+    <Suspense
+      fallback={
+        <AppPageShell>
+          <p>loading</p>
+        </AppPageShell>
+      }
+    >
+      <JusticeBody params={params} />
+    </Suspense>
+  );
 }

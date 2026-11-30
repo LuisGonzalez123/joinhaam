@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { AppPageShell } from "@/components/home/AppPageShell";
 import { TargetCommentsThread } from "@/components/comments/TargetCommentsThread";
 import { siteConfig } from "@/lib/site";
@@ -20,7 +21,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function PresidentialActionCommentsPage({
+async function PresidentialActionCommentsBody({
   params,
   searchParams,
 }: PageProps) {
@@ -34,5 +35,19 @@ export default async function PresidentialActionCommentsPage({
         initialDay={day}
       />
     </AppPageShell>
+  );
+}
+
+export default function PresidentialActionCommentsPage(props: PageProps) {
+  return (
+    <Suspense
+      fallback={
+        <AppPageShell>
+          <p>loading</p>
+        </AppPageShell>
+      }
+    >
+      <PresidentialActionCommentsBody {...props} />
+    </Suspense>
   );
 }

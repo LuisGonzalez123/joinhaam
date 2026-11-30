@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { AppPageShell } from "@/components/home/AppPageShell";
 import {
   FederalDebtError,
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/debt" },
 };
 
-export default async function DebtPage() {
+async function DebtBody() {
   try {
     const debt = await loadFederalDebt();
     return (
@@ -28,4 +29,18 @@ export default async function DebtPage() {
       </AppPageShell>
     );
   }
+}
+
+export default function DebtPage() {
+  return (
+    <Suspense
+      fallback={
+        <AppPageShell>
+          <p>loading</p>
+        </AppPageShell>
+      }
+    >
+      <DebtBody />
+    </Suspense>
+  );
 }
